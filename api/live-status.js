@@ -20,7 +20,26 @@
 // endpoint returns { live: false } instead of erroring, so the site just
 // behaves as if nothing is live. No visible breakage either way.
 
+// SECURITY: the edge cache is keyed on the full URL, so `?x=1`, `?x=2`, ...
+// would each miss the cache and spend 100 quota units. Reject any query
+// string, and keep a per-instance copy of the last answer as a second guard.
+const MEMO_TTL_MS = 15 * 60 * 1000;
+let memo = { at: 0, body: null };
+function send(res, body) {
+  memo = { at: Date.now(), body };
+  res.status(200).json(body);
+}
+
 export default async function handler(req, res) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('Allow', 'GET, HEAD');
+    res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+  if (req.url && req.url.includes('?')) {
+    res.status(400).json({ error: 'Bad request' });
+    return;
+  }
   res.setHeader('Cache-Control', 'public, max-age=900, stale-while-revalidate=300');
 
   const apiKey = process.env.YOUTUBE_API_KEY;
@@ -31,26 +50,31 @@ export default async function handler(req, res) {
     return;
   }
 
+  if (memo.body && Date.now() - memo.at < MEMO_TTL_MS) {
+    res.status(200).json(memo.body);
+    return;
+  }
+
   try {
     const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${encodeURIComponent(channelId)}&eventType=live&type=video&key=${encodeURIComponent(apiKey)}`;
     const ytRes = await fetch(url);
     if (!ytRes.ok) {
-      res.status(200).json({ live: false });
+      send(res, { live: false });
       return;
     }
     const data = await ytRes.json();
     const item = Array.isArray(data.items) ? data.items[0] : null;
     if (item && item.id && item.id.videoId) {
-      res.status(200).json({
+      send(res, {
         live: true,
         videoId: item.id.videoId,
         title: item.snippet && item.snippet.title ? item.snippet.title : 'Live now'
       });
     } else {
-      res.status(200).json({ live: false });
+      send(res, { live: false });
     }
   } catch (err) {
     console.error('live-status check failed:', err);
-    res.status(200).json({ live: false });
+    send(res, { live: false });
   }
 }
