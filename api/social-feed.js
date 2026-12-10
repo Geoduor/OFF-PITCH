@@ -142,6 +142,11 @@ const RATE_LIMIT = 30;
 const RATE_WINDOW_MS = 60 * 1000;
 const requestLog = new Map();
 
+// Per-instance copy of the last good answer, so repeated misses don't each
+// call YouTube/Instagram/Facebook again.
+const MEMO_TTL_MS = 60 * 60 * 1000;
+let memo = { at: 0, body: null };
+
 function isRateLimited(ip) {
   const now = Date.now();
   const timestamps = (requestLog.get(ip) || []).filter(t => now - t < RATE_WINDOW_MS);
@@ -168,6 +173,16 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // SECURITY: every distinct URL is a separate edge-cache entry, so a query
+  // string would let anyone bypass the cache and burn upstream API quota.
+  if (req.url && req.url.includes('?')) {
+    return res.status(400).json({ error: 'Bad request' });
+  }
+  if (memo.body && Date.now() - memo.at < MEMO_TTL_MS) {
+    res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).json(memo.body);
+  }
+
   const ip = (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown')
     .toString()
     .split(',')[0]
@@ -187,13 +202,15 @@ export default async function handler(req, res) {
 
   // Cache at the edge for an hour, serve stale for a day while revalidating —
   // keeps this well within every platform's free API rate limits.
-  res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
-  return res.status(200).json({
+  const body = {
     images: combined,
     sources: {
       youtube: youtube.length,
       instagram: instagram.length,
       facebook: facebook.length
     }
-  });
+  };
+  memo = { at: Date.now(), body };
+  res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
+  return res.status(200).json(body);
 }

@@ -751,11 +751,12 @@ function parseEventDate(str) {
         if (photos.length === 0) return; // keep static fallback
         hexGrid.replaceChildren();
         photos.forEach((p, i) => {
-          const cell = document.createElement(p.link ? 'a' : 'div');
+          const safeLink = p.link && isSafeHttpsUrl(p.link) ? p.link : null;
+          const cell = document.createElement(safeLink ? 'a' : 'div');
           cell.className = 'gallery-item';
           cell.dataset.category = p.category || 'community';
-          if (p.link) {
-            cell.href = p.link;
+          if (safeLink) {
+            cell.href = safeLink;
             cell.target = '_blank';
             cell.rel = 'noopener';
             cell.setAttribute('aria-label', p.alt || 'Open Off Pitch Africa event media');

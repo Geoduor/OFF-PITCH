@@ -331,7 +331,7 @@ function validateContent(type, content) {
       ['upcoming', 'live', 'final'].includes(item.status)
   };
 
-  const validator = validators[type];
+  const validator = Object.hasOwn(validators, type) ? validators[type] : null;
   if (!validator) return 'Unknown content type.';
   for (const item of content) {
     if (!item || typeof item !== 'object' || !validator(item)) {
@@ -353,7 +353,7 @@ const ALLOWED_FIELDS = {
   live: ['active', 'platform', 'url', 'label']
 };
 function pickAllowed(type, content) {
-  const keys = ALLOWED_FIELDS[type];
+  const keys = Object.hasOwn(ALLOWED_FIELDS, type) ? ALLOWED_FIELDS[type] : [];
   const pick = obj => Object.fromEntries(Object.entries(obj).filter(([k]) => keys.includes(k)));
   if (type === 'live') return pick(content);
   const out = content.map(pick);
@@ -403,11 +403,13 @@ export default async function handler(req, res) {
       }
       const password = body.password;
       const expected = process.env.ADMIN_PASSWORD || '';
+      // Compare fixed-length SHA-256 digests so neither an early length check
+      // nor timingSafeEqual's length requirement leaks the password's length.
+      const digest = s => crypto.createHash('sha256').update(String(s)).digest();
       const ok =
         typeof password === 'string' &&
         expected.length > 0 &&
-        password.length === expected.length &&
-        crypto.timingSafeEqual(Buffer.from(password), Buffer.from(expected));
+        crypto.timingSafeEqual(digest(password), digest(expected));
       if (!ok) {
         await new Promise(r => setTimeout(r, 500)); // slow down guessing
         res.status(401).json({ error: 'Incorrect password.' });
@@ -440,7 +442,7 @@ export default async function handler(req, res) {
     /* ---- GET CONTENT ---- */
     if (action === 'get' && req.method === 'GET') {
       const type = req.query.type;
-      const path = DATA_FILES[type];
+      const path = Object.hasOwn(DATA_FILES, type) ? DATA_FILES[type] : null;
       if (!path) {
         res.status(400).json({ error: 'Unknown content type.' });
         return;
@@ -454,7 +456,7 @@ export default async function handler(req, res) {
     /* ---- SAVE CONTENT ---- */
     if (action === 'save' && req.method === 'POST') {
       const { type, content } = body;
-      const path = DATA_FILES[type];
+      const path = Object.hasOwn(DATA_FILES, type) ? DATA_FILES[type] : null;
       if (!path) {
         res.status(400).json({ error: 'Unknown content type.' });
         return;
