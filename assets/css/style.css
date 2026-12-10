@@ -1019,3 +1019,87 @@ a.gallery-item{cursor:pointer;}
 .fixtures-note{font-family:'Space Mono',monospace;font-size:0.74rem;color:var(--signal-teal);margin:0 0 22px;line-height:1.5;}
 #fixturesMode{margin-bottom:14px;}
 #fixturesToggleAll[hidden]{display:none;}
+
+/* ---------- FIH Youth Hockey5s World Cup (events.html #hockey5s) ---------- */
+.h5s{padding:80px 0 20px;scroll-margin-top:90px;background:
+  radial-gradient(1200px 400px at 85% -10%,rgba(200,16,46,0.22),transparent 60%),
+  radial-gradient(900px 300px at -10% 0%,rgba(79,209,217,0.10),transparent 60%);}
+.h5s[hidden]{display:none;}
+.h5s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:26px;}
+.h5s-head h2{font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.02;}
+.h5s-meta{font-family:'Space Mono',monospace;font-size:0.78rem;color:#9aa0ad;margin-top:8px;}
+.h5s-stats{display:flex;gap:10px;}
+.h5s-stat{min-width:84px;padding:10px 14px;background:var(--navy);border:1px solid var(--line);border-radius:6px;text-align:center;}
+.h5s-stat strong{display:block;font-family:'Anton',sans-serif;font-size:1.7rem;font-weight:400;color:#fff;line-height:1;}
+.h5s-stat span{font-family:'Space Mono',monospace;font-size:0.64rem;text-transform:uppercase;letter-spacing:0.06em;color:#9aa0ad;}
+.h5s-stat.is-live{border-color:var(--pitch-red);box-shadow:0 0 0 1px var(--pitch-red) inset;}
+.h5s-stat.is-live strong{color:var(--pitch-red);}
+.h5s-live-pill,.h5s-live-tag{display:inline-flex;align-items:center;gap:6px;background:var(--pitch-red);color:#fff;
+  font-family:'Space Mono',monospace;font-weight:700;font-size:0.66rem;letter-spacing:0.06em;padding:3px 9px;border-radius:999px;}
+.h5s-live-pill{margin-right:8px;vertical-align:middle;}
+.h5s-live-pill[hidden]{display:none;}
+.h5s-dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:h5sBlink 1.2s ease-in-out infinite;}
+@keyframes h5sBlink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.35;transform:scale(0.75);}}
+.h5s-tabs{margin-bottom:12px;}
+.h5s-kenya-btn{display:inline-flex;align-items:center;gap:8px;}
+.h5s-kenya-btn img{border-radius:2px;}
+.h5s-row{background:var(--navy);border:1px solid var(--line);border-radius:6px;margin-bottom:8px;overflow:hidden;transition:border-color .2s;}
+.h5s-row:hover{border-color:rgba(79,209,217,0.5);}
+.h5s-row.is-live{border-color:var(--pitch-red);box-shadow:0 0 24px -8px rgba(200,16,46,0.7);}
+.h5s-row.has-kenya{background:linear-gradient(90deg,rgba(0,102,0,0.16),transparent 40%),var(--navy);}
+.h5s-row-btn{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 16px;cursor:pointer;}
+.h5s-row-btn:focus-visible{outline:2px solid var(--signal-teal);outline-offset:-2px;}
+.h5s-row-tag{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:0.66rem;text-transform:uppercase;letter-spacing:0.05em;color:#9aa0ad;margin-bottom:8px;}
+.h5s-row-main{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;}
+.h5s-team{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--chalk);min-width:0;}
+.h5s-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.h5s-home{justify-content:flex-end;text-align:right;}
+.h5s-team.is-winner{color:#fff;font-weight:800;}
+.h5s-team.is-kenya span{color:#fff;}
+.h5s-flag{width:24px;height:18px;border-radius:2px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,0.15);}
+.h5s-flag-mono{display:inline-grid;place-items:center;background:#2a2424;font-family:'Space Mono',monospace;font-size:0.6rem;color:#9aa0ad;}
+.h5s-score{min-width:86px;text-align:center;line-height:1.05;}
+.h5s-score span{display:block;font-family:'Anton',sans-serif;font-size:1.35rem;color:#fff;letter-spacing:0.02em;}
+.h5s-score small{font-family:'Space Mono',monospace;font-size:0.6rem;color:#9aa0ad;letter-spacing:0.06em;}
+.h5s-score.is-live span{color:var(--pitch-red);font-size:1.55rem;}
+.h5s-score.is-live small{color:var(--pitch-red);font-weight:700;}
+.h5s-centre{padding:4px 16px 16px;border-top:1px dashed var(--line);}
+.h5s-periods{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.h5s-period{display:flex;gap:8px;align-items:center;background:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-family:'Space Mono',monospace;font-size:0.72rem;color:#9aa0ad;}
+.h5s-period strong{color:#fff;}
+.h5s-events{list-style:none;margin:8px 0 12px;display:grid;gap:6px;}
+.h5s-ev{display:grid;grid-template-columns:52px 14px 1fr;gap:10px;align-items:center;font-size:0.88rem;color:var(--chalk);}
+.h5s-ev-time{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--signal-teal);}
+.h5s-ev-icon{width:12px;height:12px;border-radius:50%;background:#fff;}
+.h5s-k-green .h5s-ev-icon{background:#22a34a;border-radius:2px;transform:rotate(45deg) scale(.85);}
+.h5s-k-yellow .h5s-ev-icon{background:#f4c20d;border-radius:2px;}
+.h5s-k-red .h5s-ev-icon{background:#e2231a;border-radius:2px;}
+.h5s-k-stroke_scored .h5s-ev-icon{background:var(--signal-teal);}
+.h5s-k-stroke_missed .h5s-ev-icon{background:transparent;border:2px solid #9aa0ad;}
+.h5s-muted{font-family:'Space Mono',monospace;font-size:0.72rem;color:#9aa0ad;margin:10px 0 0;line-height:1.5;}
+.h5s-empty{padding:24px 0;}
+.h5s-hl{margin-top:12px;display:inline-block;}
+.h5s-tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.h5s-table-card{background:var(--navy);border:1px solid var(--line);border-radius:6px;padding:14px 14px 8px;}
+.h5s-table-card h3{font-size:1.05rem;margin-bottom:8px;}
+.h5s-table-scroll{overflow-x:auto;}
+.h5s-table{width:100%;border-collapse:collapse;font-size:0.84rem;}
+.h5s-table th{font-family:'Space Mono',monospace;font-size:0.62rem;font-weight:700;color:#9aa0ad;text-align:center;padding:6px 4px;border-bottom:1px solid var(--line);}
+.h5s-table td{text-align:center;padding:8px 4px;border-bottom:1px solid rgba(244,241,236,0.06);color:var(--chalk);}
+.h5s-table .team{text-align:left;}
+.h5s-table td.team{white-space:nowrap;}
+.h5s-table td.team .h5s-flag{display:inline-block;vertical-align:middle;margin-right:8px;}
+.h5s-table td.team span{vertical-align:middle;}
+.h5s-table .pts{font-family:'Anton',sans-serif;font-size:1rem;color:#fff;}
+.h5s-table tr.is-kenya td{background:rgba(0,102,0,0.18);font-weight:700;}
+.h5s-source{font-family:'Space Mono',monospace;font-size:0.68rem;color:#9aa0ad;margin-top:22px;line-height:1.6;}
+.h5s-source a{color:var(--signal-teal);}
+@media (max-width:640px){
+  .h5s-stats{width:100%;}
+  .h5s-stat{flex:1;min-width:0;}
+  .h5s-row-main{gap:8px;}
+  .h5s-team{font-size:0.86rem;gap:6px;}
+  .h5s-score{min-width:64px;}
+  .h5s-tables{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){.h5s-dot{animation:none;}}
