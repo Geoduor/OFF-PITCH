@@ -29,10 +29,11 @@
     updated: document.getElementById('h5sUpdated'),
     tabs: document.getElementById('h5sTabs'),
     filters: document.getElementById('h5sFilters'),
-    kenya: document.getElementById('h5sKenya')
+    kenya: document.getElementById('h5sKenya'),
+    days: document.getElementById('h5sDays')
   };
 
-  const state = { data: null, tab: 'fixtures', gender: 'All', kenya: false, open: new Set(), details: {}, timer: null, matchTimer: null };
+  const state = { data: null, tab: 'fixtures', gender: 'All', kenya: false, open: new Set(), details: {}, timer: null, matchTimer: null, day: { fixtures: null, results: null } };
 
   /* ---------- helpers ---------- */
   function h(tag, props, ...children) {
@@ -65,16 +66,16 @@
     return ms.filter(m => (state.gender === 'All' || m.gender === state.gender) && (!state.kenya || isKenya(m.home) || isKenya(m.away)));
   }
 
-  /* ---------- match rows ---------- */
-  function scoreBox(m) {
-    if (m.live) return h('div', { class: 'h5s-score is-live' }, h('span', { text: `${m.live.home_score} – ${m.live.away_score}` }), h('small', { text: m.live.status || 'LIVE' }));
-    if (m.state === 'FT') return h('div', { class: 'h5s-score is-ft' }, h('span', { text: `${m.home_score} – ${m.away_score}` }), h('small', { text: 'FT' }));
-    return h('div', { class: 'h5s-score' }, h('span', { text: timeLabel(when(m.date)) || 'TBC' }), h('small', { text: 'EAT' }));
+  /* ---------- match rows (compact, stacked like a scores app) ---------- */
+  function statusCell(m) {
+    if (m.live) return h('div', { class: 'h5s-when is-live' }, h('span', { class: 'h5s-live-tag' }, h('span', { class: 'h5s-dot' }), 'LIVE'), h('small', { text: m.live.status || '' }));
+    if (m.state === 'FT') return h('div', { class: 'h5s-when' }, h('strong', { text: 'FT' }));
+    return h('div', { class: 'h5s-when' }, h('strong', { text: timeLabel(when(m.date)) || 'TBC' }), h('small', { text: 'EAT' }));
   }
 
-  function team(name, side, winner) {
-    return h('div', { class: `h5s-team h5s-${side}${isKenya(name) ? ' is-kenya' : ''}${winner ? ' is-winner' : ''}` },
-      side === 'home' ? [flag(name), h('span', { text: name })] : [h('span', { text: name }), flag(name)]);
+  function line(name, score, cls) {
+    return h('div', { class: `h5s-line${isKenya(name) ? ' is-kenya' : ''}${cls ? ' ' + cls : ''}` },
+      flag(name), h('span', { class: 'h5s-name', text: name }), h('span', { class: 'h5s-pts', text: score == null ? '' : score }));
   }
 
   function matchRow(m) {
@@ -83,15 +84,16 @@
     const done = m.state === 'FT';
     const btn = h('button', {
       type: 'button', class: 'h5s-row-btn', 'aria-expanded': open ? 'true' : 'false',
+      'aria-label': `${m.home} ${hs ?? ''} ${m.away} ${as ?? ''}, ${m.stage}. Show match details`,
       onclick: () => toggleMatch(m.id)
     },
-      h('div', { class: 'h5s-row-tag' }, m.live ? h('span', { class: 'h5s-live-tag' }, h('span', { class: 'h5s-dot' }), 'LIVE') : null, h('span', { text: m.round || m.stage })),
-      h('div', { class: 'h5s-row-main' },
-        team(m.home, 'home', done && hs > as),
-        scoreBox(m),
-        team(m.away, 'away', done && as > hs)),
-    );
-    const row = h('div', { class: `h5s-row${m.live ? ' is-live' : ''}${isKenya(m.home) || isKenya(m.away) ? ' has-kenya' : ''}`, 'data-id': m.id }, btn);
+      statusCell(m),
+      h('div', { class: 'h5s-lines' },
+        line(m.home, hs, done && hs < as ? 'is-loser' : ''),
+        line(m.away, as, done && as < hs ? 'is-loser' : '')),
+      h('div', { class: 'h5s-round', text: m.round || m.stage }),
+      h('span', { class: 'h5s-chev', 'aria-hidden': 'true' }));
+    const row = h('div', { class: `h5s-row${m.live ? ' is-live' : ''}${open ? ' is-open' : ''}${isKenya(m.home) || isKenya(m.away) ? ' has-kenya' : ''}`, 'data-id': m.id }, btn);
     if (open) row.append(matchCentre(m));
     return row;
   }
@@ -157,17 +159,41 @@
     for (const m of list) {
       const d = when(m.date);
       const key = d ? fmt(d, { year: 'numeric', month: '2-digit', day: '2-digit' }) : 'TBC';
-      if (!days.has(key)) days.set(key, { label: d ? dayLabel(d) : 'Date to be confirmed', items: [] });
+      if (!days.has(key)) days.set(key, { key, label: d ? dayLabel(d) : 'Date to be confirmed', short: d ? fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }) : 'TBC', items: [] });
       days.get(key).items.push(m);
     }
     return [...days.values()];
   }
 
-  function listView(list, empty) {
+  const todayKey = () => fmt(new Date(), { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+  function dayChips(days, tab) {
+    const keys = days.map(d => d.key);
+    let pick = state.day[tab];
+    if (pick !== 'all' && !keys.includes(pick)) {
+      const today = todayKey();
+      pick = keys.includes(today) ? today : (tab === 'results' ? keys[0] : keys[0]) || 'all';
+      state.day[tab] = pick;
+    }
+    const chip = (key, label, sub) => h('button', {
+      type: 'button', class: `h5s-day${pick === key ? ' active' : ''}`, 'aria-pressed': pick === key ? 'true' : 'false',
+      onclick: () => { state.day[tab] = key; render(); }
+    }, h('strong', { text: label }), sub ? h('small', { text: sub }) : null);
+    els.days.replaceChildren(
+      ...days.map(d => chip(d.key, d.key === todayKey() ? 'Today' : d.short, `${d.items.length} game${d.items.length === 1 ? '' : 's'}`)),
+      days.length > 1 ? chip('all', 'All days', '') : null);
+    els.days.hidden = days.length === 0;
+    return pick;
+  }
+
+  function listView(list, empty, tab) {
+    const days = byDay(list);
+    const pick = dayChips(days, tab);
     if (!list.length) return h('p', { class: 'h5s-muted h5s-empty', text: empty });
-    return h('div', null, byDay(list).map(day => h('div', { class: 'fixtures-day' },
-      h('h3', { class: 'fixtures-day-title', text: day.label }),
-      day.items.map(matchRow))));
+    const shown = pick === 'all' ? days : days.filter(d => d.key === pick);
+    return h('div', null, shown.map(day => h('div', { class: 'h5s-day-block' },
+      pick === 'all' ? h('h3', { class: 'h5s-day-title', text: day.label }) : null,
+      h('div', { class: 'h5s-grid' }, day.items.map(matchRow)))));
   }
 
   function tablesView() {
@@ -191,6 +217,8 @@
     const live = d.live_count || 0;
     els.pill.hidden = live === 0;
     els.liveCount.textContent = live === 1 ? 'LIVE' : `${live} LIVE`;
+    const navDot = document.getElementById('evSubnavLive');
+    if (navDot) navDot.hidden = live === 0;
 
     const s = d.tournament;
     const range = [when(s.start_date), when(s.end_date)].map(x => fmt(x, { day: 'numeric', month: 'short' })).filter(Boolean).join(' – ');
@@ -204,12 +232,13 @@
     let view;
     if (state.tab === 'results') {
       const res = list.filter(m => m.state === 'FT').sort((a, b) => (when(b.date) || 0) - (when(a.date) || 0));
-      view = listView(res, 'No results yet for this selection.');
+      view = listView(res, 'No results yet for this selection.', 'results');
     } else if (state.tab === 'tables') {
+      els.days.hidden = true;
       view = tablesView();
     } else {
       const up = list.filter(m => m.state !== 'FT').sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0) || (when(a.date) || 0) - (when(b.date) || 0));
-      view = listView(up, 'No upcoming games for this selection — see Results.');
+      view = listView(up, 'No upcoming games for this selection — see Results.', 'fixtures');
     }
     els.body.replaceChildren(view);
 
@@ -242,7 +271,7 @@
           const end = when(data.tournament && data.tournament.end_date);
           if (end && Date.now() - end > SHOW_DAYS_AFTER_END * 86400000) { section.hidden = true; return; }
           state.data = data;
-          section.hidden = false;
+          if (section.hidden) { section.hidden = false; document.dispatchEvent(new CustomEvent('opa:section-shown', { detail: 'hockey5s' })); }
           render();
           scheduleMatchRefresh();
         }

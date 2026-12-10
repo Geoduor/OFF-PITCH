@@ -61,15 +61,25 @@
     <div class="wrap">
       <div class="eyebrow">EVENTS &amp; FIXTURES</div>
       <h1>Where We Show Up</h1>
-      <p>Full fixtures and results — the Kenya Hockey Union 2026 season, the Hockey5s Youth Africa Cup, and our own events on the ground.</p>
+      <p>Live tournament scores, Kenya Hockey Union fixtures and results, and the events we host on the ground.</p>
       <div class="breadcrumb"><a href="/">Home</a><span class="sep">/</span>Events</div>
     </div>
   </section>
 
+  <!-- On-this-page navigation (links for hidden sections are shown by events-page.js) -->
+  <nav class="ev-subnav" id="evSubnav" aria-label="On this page">
+    <div class="wrap">
+      <a href="#hockey5s" data-target="hockey5s" hidden><span class="h5s-dot" id="evSubnavLive" hidden></span>World Cup</a>
+      <a href="#fixtures" data-target="fixtures">KHU Fixtures</a>
+      <a href="#events" data-target="events" hidden>Upcoming Events</a>
+      <a href="#pastEvents" data-target="pastEvents">Past Events</a>
+    </div>
+  </nav>
+
   <!-- FIH YOUTH HOCKEY5S WORLD CUP 2026 — live scores, fixtures, results, pool tables
        (data: KHU Live app's public API, which reads FIH's official feeds; see api/hockey5s.js).
        Hidden until data loads, so nothing shows if the feed is unavailable. -->
-  <section class="h5s" id="hockey5s" hidden aria-labelledby="h5sTitle">
+  <section class="ev-section h5s" id="hockey5s" hidden aria-labelledby="h5sTitle">
     <div class="wrap">
       <div class="h5s-head">
         <div>
@@ -80,17 +90,20 @@
         <div class="h5s-stats" id="h5sStats"></div>
       </div>
 
-      <div class="fixtures-filter h5s-tabs" id="h5sTabs" role="tablist" aria-label="Hockey5s World Cup view">
-        <button type="button" class="fixtures-filter-btn active" role="tab" aria-selected="true" data-tab="fixtures">Live &amp; Fixtures</button>
-        <button type="button" class="fixtures-filter-btn" role="tab" aria-selected="false" data-tab="results">Results</button>
-        <button type="button" class="fixtures-filter-btn" role="tab" aria-selected="false" data-tab="tables">Pool Tables</button>
+      <div class="ev-toolbar">
+      <div class="seg h5s-tabs" id="h5sTabs" role="tablist" aria-label="Hockey5s World Cup view">
+        <button type="button" class="active" role="tab" aria-selected="true" data-tab="fixtures">Fixtures</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="results">Results</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tables">Tables</button>
       </div>
-      <div class="fixtures-filter h5s-filters" id="h5sFilters">
-        <button type="button" class="fixtures-filter-btn active" data-gender="All">All</button>
-        <button type="button" class="fixtures-filter-btn" data-gender="Women">Women</button>
-        <button type="button" class="fixtures-filter-btn" data-gender="Men">Men</button>
-        <button type="button" class="fixtures-filter-btn h5s-kenya-btn" id="h5sKenya" aria-pressed="false"><img src="assets/img/flags/ke.svg" alt="" width="20" height="15"> Kenya games</button>
+      <div class="seg" id="h5sFilters" role="group" aria-label="Filter by category">
+        <button type="button" class="active" data-gender="All">All</button>
+        <button type="button" data-gender="Women">Women</button>
+        <button type="button" data-gender="Men">Men</button>
       </div>
+      <button type="button" class="chip h5s-kenya-btn" id="h5sKenya" aria-pressed="false"><img src="assets/img/flags/ke.svg" alt="" width="20" height="15"> Kenya only</button>
+      </div>
+      <div class="h5s-days" id="h5sDays" role="group" aria-label="Choose a day"></div>
 
       <div id="h5sBody" aria-live="polite"></div>
 
@@ -99,19 +112,22 @@
   </section>
 
   <!-- FIXTURES & RESULTS -->
-  <section class="fixtures" style="padding:80px 0 20px;">
+  <section class="ev-section fixtures" id="fixtures" aria-labelledby="fxTitle">
     <div class="wrap">
-      <div class="sec-head" style="margin-bottom:24px;">
-        <div class="eyebrow">MATCHDAY</div>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.4rem);">Fixtures &amp; Results</h2>
-        <p style="color:var(--chalk);opacity:0.8;max-width:60ch;margin-top:8px;">This weekend's matches from the Kenya Hockey Union 2026 season. Tap Results to see completed matches.</p>
+      <div class="ev-head">
+        <div>
+          <div class="eyebrow">KENYA HOCKEY UNION · 2026 SEASON</div>
+          <h2 id="fxTitle">Fixtures &amp; Results</h2>
+          <p class="ev-lede">This weekend's league matches. Switch to Results for completed games.</p>
+        </div>
       </div>
 
-      <div class="fixtures-filter" id="fixturesMode" role="group" aria-label="Show fixtures or results">
+      <div class="ev-toolbar">
+      <div class="fixtures-filter seg" id="fixturesMode" role="group" aria-label="Show fixtures or results">
         <button type="button" class="fixtures-filter-btn active" data-mode="fixtures" aria-pressed="true">Fixtures</button>
         <button type="button" class="fixtures-filter-btn" data-mode="results" aria-pressed="false">Results</button>
       </div>
-      <div class="fixtures-filter" id="fixturesFilter">
+      <div class="fixtures-filter seg" id="fixturesFilter" role="group" aria-label="Filter by category">
         <button type="button" class="fixtures-filter-btn active" data-filter="All">All</button>
         <button type="button" class="fixtures-filter-btn" data-filter="Women">Women</button>
         <button type="button" class="fixtures-filter-btn" data-filter="Men">Men</button>
@@ -126,7 +142,8 @@
         <select id="fixturesDate" aria-label="Filter fixtures by date">
           <option value="All">All Dates</option>
         </select>
-        <button type="button" id="fixturesToggleAll" class="fixtures-filter-btn">View All Upcoming Fixtures</button>
+        <button type="button" id="fixturesToggleAll" class="fixtures-filter-btn chip">View All Upcoming Fixtures</button>
+      </div>
       </div>
 
       <div id="fixturesList" aria-live="polite">
@@ -136,11 +153,13 @@
   </section>
 
   <!-- UPCOMING EVENTS -->
-  <section class="events" id="events" style="display:none;padding:40px 0 60px;scroll-margin-top:90px;">
+  <section class="ev-section events" id="events" style="display:none;">
     <div class="wrap">
-      <div class="sec-head" style="margin-bottom:36px;">
-        <div class="eyebrow">UPCOMING EVENTS</div>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.4rem);">What's Next</h2>
+      <div class="ev-head">
+        <div>
+          <div class="eyebrow">UPCOMING EVENTS</div>
+          <h2>What's Next</h2>
+        </div>
       </div>
       <div id="eventsList" class="events-grid" data-fallback="true">
       </div>
@@ -148,20 +167,28 @@
   </section>
 
   <!-- PAST EVENT RECAP -->
-  <section class="events-recap" id="pastEvents" style="padding:0 0 90px;">
+  <section class="ev-section events-recap" id="pastEvents" aria-labelledby="recapTitle">
     <div class="wrap">
-      <div class="sec-head" style="margin-bottom:36px;">
-        <div class="eyebrow">EVENT RECAP</div>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.4rem);">Previous Editions</h2>
+      <div class="ev-head">
+        <div>
+          <div class="eyebrow">EVENT RECAP</div>
+          <h2 id="recapTitle">Past Events</h2>
+          <p class="ev-lede">Off The Pitch, On The Record — our forums on the state of Kenyan hockey.</p>
+        </div>
       </div>
-      <div class="events-card featured" id="mombasa-recap" style="margin-bottom:28px;">
+      <div class="recap-grid">
+      <article class="events-card recap-card" id="mombasa-recap">
+        <img class="recap-cover" src="assets/img/events/mombasa/panel-discussion-orange-table.webp" width="1600" height="1089" alt="Panelists and moderator seated at the discussion table during the Mombasa Edition" loading="lazy">
         <div class="ev-body">
-          <span class="ev-recap-tag">EVENT RECAP</span>
-          <h3 class="ev-title">Off The Pitch, On The Record — Mombasa Edition</h3>
-          <p class="ev-theme">A round table forum championing safe sport and mental wellness across Kenyan hockey — Thursday, 8th October 2026, Mombasa Sports Club (MSC), Mombasa</p>
-          <div class="ev-ctas" style="justify-content:center;margin-top:18px;">
-            <a href="https://drive.google.com/drive/folders/1w5fR2CB62VYtM1HTYlCbhIm6-tmety7m" target="_blank" rel="noopener" class="btn btn-primary">View All Mombasa Photos →</a>
+          <p class="recap-date">8 Oct 2026 · Mombasa Sports Club</p>
+          <h3 class="ev-title">Mombasa Edition</h3>
+          <p class="ev-theme">A round table forum championing safe sport and mental wellness across Kenyan hockey.</p>
+          <div class="ev-ctas">
+            <a href="gallery.html#mombasa" class="btn btn-primary">See Photos →</a>
+            <a href="https://drive.google.com/drive/folders/1w5fR2CB62VYtM1HTYlCbhIm6-tmety7m" target="_blank" rel="noopener" class="btn btn-ghost">Google Drive Album</a>
           </div>
+          <details class="ev-more">
+          <summary>Panels &amp; speakers</summary>
           <div class="ev-speakers">
             <h4>Panels &amp; Speakers</h4>
 
@@ -240,18 +267,22 @@
             </div>
           </div>
           <p class="ev-note">Event flyer partners: Off Pitch Africa, Mombasa County Hockey Association (MCHA), Ikinai Media, Mombasa Sports Club and YIDP.</p>
+          </details>
         </div>
-      </div>
-      <div class="events-card featured">
-          <img src="assets/img/events/off-the-pitch-on-the-record.webp" width="1200" height="800" alt="Off The Pitch, On The Record — NCHA Forum: Mapping Kenya Hockey's Future From the Ground Up. Saturday 29th August 2026, Baraza Media Lab, Riverside Drive, Nairobi." loading="lazy">
+      </article>
+      <article class="events-card recap-card">
+          <img class="recap-cover" src="assets/img/events/off-the-pitch-on-the-record.webp" width="1200" height="800" alt="Off The Pitch, On The Record — NCHA Forum: Mapping Kenya Hockey's Future From the Ground Up. Saturday 29th August 2026, Baraza Media Lab, Riverside Drive, Nairobi." loading="lazy">
           <div class="ev-body">
-            <span class="ev-recap-tag">EVENT RECAP</span>
-            <p class="ev-theme">NCHA Forum: Mapping Kenya Hockey's Future From the Ground Up — 29th August 2026, Baraza Media Lab, Riverside Drive, Lavington</p>
+            <p class="recap-date">29 Aug 2026 · Baraza Media Lab, Nairobi</p>
+            <h3 class="ev-title">NCHA Forum, Nairobi</h3>
+            <p class="ev-theme">Mapping Kenya Hockey's Future From the Ground Up — Baraza Media Lab, Riverside Drive, Lavington.</p>
             <div class="ev-ctas">
               <a href="https://www.youtube.com/live/sGp2oC8h4o8?si=opiZDp_ido83wikv" target="_blank" rel="noopener" class="btn btn-primary">Watch The Recording →</a>
               <a href="https://summit.yidpk.org/" target="_blank" rel="noopener" class="btn btn-ghost">Sports Wellness Summit</a>
             </div>
 
+            <details class="ev-more">
+            <summary>Programme &amp; speakers</summary>
             <div class="ev-program">
               <h4>Event Program</h4>
               <img src="assets/img/events/event-program-timeline.webp" width="904" height="1278" alt="Off The Pitch, On The Record — full event program timeline, 1PM to 6:30PM" loading="lazy" class="ev-program-graphic">
@@ -424,9 +455,11 @@
 
 
             <p class="ev-note">Hosted by Off Pitch Africa in partnership with Nairobi County Hockey Association, Ikinai Media, Baraza Media Lab, and YIDP.</p>
+            </details>
           </div>
-        </div>
+      </article>
       </div>
+    </div>
   </section>
 </main>
 
@@ -523,5 +556,6 @@
 
 <script src="assets/js/main.js"></script>
 <script src="assets/js/hockey5s.js" defer></script>
+<script src="assets/js/events-page.js" defer></script>
 </body>
 </html>
