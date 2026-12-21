@@ -123,26 +123,27 @@
         <div class="stat-item"><div class="num">4+</div><div class="lbl">Disciplines Covered</div></div>
         <div class="stat-item"><div class="num">KE</div><div class="lbl">Based in Nairobi</div></div>
       </div>
-      <div class="stats-note">Have real figures — episodes published, audience reach, events covered? Send them over and we'll drop them in here.</div>
     </div>
   </section>
 
-  <!-- EVENTS & FIXTURES TEASER -->
-  <section class="events-teaser" id="events" style="padding:80px 0;scroll-margin-top:90px;">
+  <!-- MATCHDAY STRIP: static link by default; home-matchday.js swaps in Kenya's
+       real World Cup results/next games from /api/hockey5s while the tournament is on. -->
+  <section class="home-matchday" id="events">
     <div class="wrap">
-      <div class="events-teaser-card">
-        <div>
-          <div class="eyebrow">RESULTS ARE IN</div>
-          <h2 style="font-size:clamp(1.6rem,3.6vw,2.2rem);margin-top:10px;">Kenya's Boys Win Gold at Hockey5s Youth Africa Cup</h2>
-          <p style="color:#d6d2c9;max-width:56ch;margin-top:10px;">Kenya beat South Africa 6-5 in a thrilling final, and both Kenyan teams qualified for the FIH Youth Hockey5s World Cup in December. Full results inside — plus our upcoming event, "Off The Pitch, On The Record: Mombasa Edition" on 8 October at Mombasa Sports Club.</p>
+      <a class="md-card" href="/events" id="mdCard">
+        <div class="md-text">
+          <div class="eyebrow" id="mdEyebrow">MATCHDAY</div>
+          <h2 id="mdTitle">Fixtures, Results &amp; Events</h2>
+          <p id="mdLede">Kenya Hockey Union fixtures and results, tournament scores, and the forums we host on the ground.</p>
         </div>
-        <a href="/events" class="btn btn-primary" style="white-space:nowrap;">See Fixtures &amp; Events →</a>
-      </div>
+        <div class="md-games" id="mdGames" hidden></div>
+        <span class="md-cta">Open Events →</span>
+      </a>
     </div>
   </section>
 
   <!-- QUICK INTRO -->
-  <section class="about" style="padding:100px 0 60px;">
+  <section class="about home-intro">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">INTRODUCTION</div>
@@ -194,24 +195,13 @@
       </div>
     </div>
 
-    <div class="wrap featured">
-      <div class="featured-inner">
-        <div class="eyebrow">ALSO ON OUR SLATE</div>
-        <div class="badge-row">
-          <span class="badge">MIXED MARTIAL ARTS &amp; BOXING STARS</span>
-          <span class="badge">OFF PITCH PODCAST — STUDIO SIT-DOWNS</span>
-          <span class="badge">BRAND PARTNERSHIPS &amp; MERCHANDIZE</span>
-          <span class="badge">SDG CAMPAIGN CONTENT</span>
-        </div>
-      </div>
-    </div>
-
     <!-- WATCH ROW -->
     <div class="wrap" style="padding-top:60px;">
       <div class="sec-head-row">
         <div class="sec-head on-light" style="margin-bottom:0;">
           <div class="eyebrow">ON YOUTUBE</div>
           <h2 style="font-size:1.9rem;">Watch Our Coverage</h2>
+          <p class="watch-lede">The <strong>Off Pitch Podcast</strong>, hosted by Bonphace Otieno — players, fans, policy makers, brand influencers and investors from Kenya and across Africa's sports scene.</p>
         </div>
         <a href="https://www.youtube.com/@offpitchAfrica" target="_blank" rel="noopener" class="btn btn-ghost on-light">Full Channel →</a>
       </div>
@@ -232,9 +222,6 @@
           <img src="https://img.youtube.com/vi/ikjlL1JYTzw/hqdefault.jpg" alt="Watch on YouTube" loading="lazy">
           <div class="play-badge"><svg viewBox="0 0 24 24" fill="#fff"><polygon points="6 3 20 12 6 21"/></svg></div>
         </a>
-      </div>
-      <div class="watch-info">
-        <p><strong style="color:#fff;">OFF PITCH PODCAST</strong> centers on the experiences of sportsmen and women on the pitch, with conversations about development off it — hosted by <strong style="color:#fff;">Bonphace Otieno</strong>. Episodes bring on players, fans, policy makers, brand influencers and investors from Kenya and across Africa's sports scene.</p>
       </div>
     </div>
 
@@ -405,5 +392,8 @@
 </div>
 
 <script src="assets/js/main.js"></script>
+<!-- Vercel Web Analytics: cookieless page counts (no consent banner needed); enabled on the project since July 2026 but never loaded until now. -->
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="assets/js/home-matchday.js" defer></script>
 </body>
 </html>
