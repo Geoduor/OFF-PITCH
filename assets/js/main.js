@@ -949,27 +949,33 @@ function parseEventDate(str) {
     return svg;
   }
 
-  const videosGrid = document.getElementById('videosGrid');
-  if (videosGrid) {
+  // Video rows: the Gallery shows every video in /data/videos.json; the home
+  // page shows the newest four. Both keep their static HTML if the file can't load.
+  const videoRows = [['videosGrid', Infinity], ['homeVideos', 4]]
+    .map(([id, max]) => [document.getElementById(id), max])
+    .filter(([el]) => el);
+  if (videoRows.length) {
     fetch('/data/videos.json')
       .then(res => res.ok ? res.json() : Promise.reject())
       .then(data => {
-        const videos = Array.isArray(data) ? data.filter(v => v && v.youtubeId) : [];
+        const videos = Array.isArray(data) ? data.filter(v => v && typeof v.youtubeId === 'string' && /^[A-Za-z0-9_-]{6,30}$/.test(v.youtubeId)) : [];
         if (videos.length === 0) return; // keep static fallback
-        videosGrid.replaceChildren();
-        videos.forEach(v => {
-          const a = document.createElement('a');
-          a.href = `https://www.youtube.com/watch?v=${encodeURIComponent(v.youtubeId)}`;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.className = 'media-card';
-          a.style.aspectRatio = '16/9';
-          a.append(
-            h('img', { src: `https://img.youtube.com/vi/${encodeURIComponent(v.youtubeId)}/hqdefault.jpg`, alt: 'Watch on YouTube', loading: 'lazy' }),
-            h('div', { className: 'play-badge' }, playIcon()),
-            v.title ? h('span', { className: 'media-label', text: v.title }) : null
-          );
-          videosGrid.appendChild(a);
+        videoRows.forEach(([grid, max]) => {
+          grid.replaceChildren();
+          videos.slice(0, max).forEach(v => {
+            const a = document.createElement('a');
+            a.href = `https://www.youtube.com/watch?v=${encodeURIComponent(v.youtubeId)}`;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.className = 'media-card';
+            if (grid.id === 'videosGrid') a.style.aspectRatio = '16/9';
+            a.append(
+              h('img', { src: `https://img.youtube.com/vi/${encodeURIComponent(v.youtubeId)}/hqdefault.jpg`, alt: v.title ? `Watch: ${v.title}` : 'Watch on YouTube', loading: 'lazy' }),
+              h('div', { className: 'play-badge' }, playIcon()),
+              v.title ? h('span', { className: 'media-label', text: v.title }) : null
+            );
+            grid.appendChild(a);
+          });
         });
       })
       .catch(() => { /* keep static fallback */ });
