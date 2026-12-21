@@ -1188,3 +1188,52 @@ a.gallery-item{cursor:pointer;}
   .seg button,.seg .fixtures-filter-btn{padding:8px 13px;}
 }
 @media (prefers-reduced-motion:reduce){.h5s-dot{animation:none;}}
+
+/* ================= Home page: tighter rhythm ================= */
+.home-matchday{padding:56px 0 0;}
+.md-card{display:grid;grid-template-columns:1fr auto;gap:18px 32px;align-items:center;padding:28px 32px;border-radius:10px;
+  background:linear-gradient(120deg,rgba(200,16,46,0.16),rgba(23,18,18,0.9) 45%),var(--navy);border:1px solid var(--line);transition:border-color .2s,transform .2s;}
+.md-card:hover{border-color:rgba(244,241,236,0.35);transform:translateY(-2px);}
+.md-card.is-live{border-color:rgba(200,16,46,0.8);}
+.md-card h2{font-size:clamp(1.5rem,3.2vw,2.1rem);margin-top:10px;color:#fff;}
+.md-card p{color:#b9bdc6;margin-top:8px;max-width:58ch;line-height:1.55;font-size:0.95rem;}
+.md-cta{font-family:'Space Mono',monospace;font-size:0.76rem;letter-spacing:0.05em;text-transform:uppercase;color:#fff;background:var(--pitch-red);padding:12px 18px;border-radius:3px;white-space:nowrap;}
+.md-card.has-games{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);}
+.md-card.has-games .md-cta{grid-column:1/-1;justify-self:start;}
+.md-games{display:grid;gap:8px;}
+.md-games[hidden]{display:none;}
+.md-game{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:rgba(11,11,13,0.55);border:1px solid var(--line);border-radius:8px;padding:10px 12px;}
+.md-game.is-live{border-color:rgba(200,16,46,0.8);}
+.md-status{font-family:'Space Mono',monospace;font-size:0.72rem;color:#fff;font-weight:700;}
+.md-game.is-live .md-status{color:var(--pitch-red);}
+.md-teams{display:grid;gap:4px;min-width:0;}
+.md-team{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-size:0.9rem;color:var(--chalk);font-weight:600;}
+.md-team.is-kenya{color:#fff;}
+.md-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.md-score{font-family:'Anton',sans-serif;font-weight:400;font-size:1.05rem;color:#fff;}
+.md-flag{width:22px;height:16px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,0.12);}
+.md-flag-mono{display:inline-grid;place-items:center;background:#2a2424;font-family:'Space Mono',monospace;font-size:0.55rem;color:#9aa0ad;}
+.md-stage{font-family:'Space Mono',monospace;font-size:0.6rem;color:#8a8f99;text-transform:uppercase;white-space:nowrap;}
+.home-intro{padding:72px 0 64px;}
+.home-intro .sec-head{margin-bottom:28px;}
+.watch-lede{color:#55585f;margin-top:10px;max-width:62ch;line-height:1.55;font-size:0.95rem;}
+.watch-lede strong{color:var(--ink);}
+@media (max-width:900px){
+  .md-card,.md-card.has-games{grid-template-columns:1fr;padding:24px 20px;}
+  .md-cta{justify-self:start;}
+}
+@media (max-width:640px){
+  .md-stage{display:none;}
+  .md-game{grid-template-columns:44px 1fr;}
+  .home-intro{padding:56px 0 48px;}
+  /* Stats: one compact row instead of three stacked screens of numbers */
+  .stats{padding:30px 0;}
+  .stats-grid{grid-template-columns:repeat(3,1fr);gap:8px;}
+  .stats-grid .num{font-size:2.2rem;}
+  .stats-grid .lbl{font-size:0.58rem;letter-spacing:0.06em;}
+  /* Featured coverage: swipeable row of shorter cards instead of three full-screen cards */
+  #featuredCoverageGrid{display:grid;grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;gap:12px;overflow-x:auto;
+    scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 8px;scrollbar-width:none;}
+  #featuredCoverageGrid::-webkit-scrollbar{display:none;}
+  #featuredCoverageGrid .story-card{scroll-snap-align:start;aspect-ratio:4/5;}
+}
