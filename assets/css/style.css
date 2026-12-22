@@ -600,6 +600,7 @@ button.article-card{
 .post-reader-title{font-size:clamp(1.5rem,3.6vw,2.1rem);color:#fff;line-height:1.08;margin-bottom:24px;}
 .post-reader-body p{color:#c7cad3;font-size:1.03rem;line-height:1.8;margin-bottom:20px;white-space:pre-line;}
 .post-reader-body p:last-child{margin-bottom:0;}
+.post-reader-body .nowrap{white-space:nowrap;}
 .post-reader-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line);}
 @media (max-width:640px){
   .post-reader{padding:0;}

@@ -997,10 +997,35 @@ function parseEventDate(str) {
     );
   }
 
+  // Each post can be linked to directly: /blog#<post id> opens it, and opening a
+  // post puts its id in the address bar so the link can be copied and shared.
+  // Only plain ids (letters, digits, - and _) are used, so nothing needs decoding.
+  const POST_ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
+
+  // Scorelines such as "6–5" should never break across two lines. Text still goes
+  // in through text nodes only; matches are wrapped in a no-wrap span.
+  const SCORE_SPLIT_RE = /(\d{1,3}[ \u00a0]?[\u2013\u2014-][ \u00a0]?\d{1,3})/;
+  function appendKeepingScores(el, text) {
+    text.split(SCORE_SPLIT_RE).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2) {
+        const span = document.createElement('span');
+        span.className = 'nowrap';
+        span.textContent = part;
+        el.appendChild(span);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
   function closePostReader() {
     if (!postReader) return;
     postReader.hidden = true;
     document.body.style.overflow = '';
+    if (location.hash) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
+    }
   }
 
   function openPostReader(p) {
@@ -1040,7 +1065,7 @@ function parseEventDate(str) {
       body.className = 'post-reader-body';
       paragraphs.forEach(text => {
         const el = document.createElement('p');
-        el.textContent = text;
+        appendKeepingScores(el, text);
         body.appendChild(el);
       });
       postReaderContent.appendChild(body);
@@ -1077,6 +1102,9 @@ function parseEventDate(str) {
     document.body.style.overflow = 'hidden';
     const scroll = postReader.querySelector('.post-reader-scroll');
     if (scroll) scroll.scrollTop = 0;
+    if (typeof p.id === 'string' && POST_ID_RE.test(p.id)) {
+      try { history.replaceState(null, '', '#' + p.id); } catch { /* ignore */ }
+    }
   }
 
   if (postReader) {
@@ -1089,7 +1117,17 @@ function parseEventDate(str) {
     });
   }
 
+  // Posts currently shown, so a link to /blog#<post id> can open the right one.
+  let shownPosts = [];
+  function openPostFromHash() {
+    const wanted = location.hash.slice(1);
+    const linked = POST_ID_RE.test(wanted) ? shownPosts.find(p => p.id === wanted) : null;
+    if (linked) openPostReader(linked);
+  }
+
   if (blogPosts) {
+    // A link to another post on this same page changes only the hash (no reload).
+    window.addEventListener('hashchange', openPostFromHash);
     fetch('/data/blog.json')
       .then(res => res.ok ? res.json() : Promise.reject())
       .then(data => {
@@ -1116,6 +1154,9 @@ function parseEventDate(str) {
           card.addEventListener('click', () => openPostReader(p));
           blogPosts.appendChild(card);
         });
+        // Arrived from a shared link (offpitchafrica.com/blog#<post id>)? Open that post.
+        shownPosts = posts;
+        openPostFromHash();
       })
       .catch(() => { /* keep Substack card as the only content */ });
   }
