@@ -308,6 +308,9 @@ production.
    any links (sources, videos, related reading). Leave the Substack URL
    blank for on-site posts, or fill it in for posts that live on Substack.
    Clicking a card on the Blog page opens the full post right there.
+   Every post also has its own share link: open the post and copy the
+   address bar (it ends in `#` and the post's id), for example
+   `offpitchafrica.com/blog#hockey5s-world-cup-2026`.
 5. Click **Save Changes** — you'll see a confirmation once the commit goes
    through, and the live site updates automatically within moments
 

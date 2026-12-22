@@ -605,6 +605,20 @@ away. All post text is rendered via `textContent`/`escapeHtml`, and every
 link URL must pass `isSafeHttpsUrl` before it's used — same defense-in-depth
 pattern as the social feed.
 
+Every post has a share link: `offpitchafrica.com/blog#<post id>` opens it
+directly (ids are letters, digits, `-` and `_`; anything else in the hash is
+ignored). Opening a post writes its id into the address bar with
+`history.replaceState`, and closing removes it, so the client can copy the
+link from the browser. Scorelines such as "6–5" are wrapped in a no-wrap
+span in the reader so they never split across lines (still text nodes only).
+
+First on-site post (22 Dec 2026): `hockey5s-world-cup-2026`, Kenya's results
+at the FIH Youth Hockey5s World Cup, Cairo, 9–12 Dec 2026. Sources: FIH match
+records (tms.fih.ch/competitions/1958) and reports, the African Hockey
+Federation's daily reports, and Mozzart Sport for the girls' scorers. The
+cover (`assets/img/blog/hockey5s-world-cup-2026.webp`) is a typographic
+graphic, not a photo.
+
 The two pre-existing Substack cross-posts in `data/blog.json` remain valid
 under the new shape (`url`-only posts) and now open in the reader with a
 Substack button — nothing was invented for them. The no-fabrication rule
