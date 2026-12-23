@@ -36,7 +36,7 @@ const SCHEMAS = {
       { key: 'date', label: 'Publish Date (e.g. 24 September 2026)', type: 'text' },
       { key: 'image', label: 'Cover Image (optional)', type: 'image' },
       { key: 'excerpt', label: 'Short excerpt (shown on the post card)', type: 'textarea', aiAssist: 'excerpt' },
-      { key: 'body', label: 'Post Body — write the full post here. One paragraph per line (blank lines are ignored).', type: 'paragraphs' },
+      { key: 'body', label: 'Post Body — write the full post here. One paragraph per line (blank lines are ignored). Start a line with ## for a heading or - for a list item; put **stars** around words to make them bold.', type: 'paragraphs' },
       { key: 'links', label: 'Links (sources, related reading, videos, etc.)', type: 'links' },
       { key: 'url', label: 'Substack URL (optional — only needed if the full post lives on Substack)', type: 'url' }
     ]

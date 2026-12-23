@@ -370,9 +370,13 @@ function parseEventDate(str) {
           const li = (label, value) => h('li', null, h('strong', { text: label }), ' ' + value);
           const tel = ev.phone ? h('a', { href: `tel:${ev.phone}`, className: 'btn btn-primary', text: 'Call To Register →' }) : null;
           const mail = ev.email ? h('a', { href: `mailto:${ev.email}`, className: 'btn btn-ghost', text: 'Email Us' }) : null;
-          const registerBtn = ev.registerLink
-            ? h('a', { href: ev.registerLink, target: '_blank', rel: 'noopener', className: 'btn btn-primary', text: 'Register →' })
-            : tel;
+          // A link to our own site is a guide to the event, not a registration form.
+          const guide = /^https:\/\/offpitchafrica\.com(\/.*)$/.exec(ev.registerLink || '');
+          const registerBtn = guide
+            ? h('a', { href: guide[1], className: 'btn btn-primary', text: 'Read The Guide →' })
+            : ev.registerLink
+              ? h('a', { href: ev.registerLink, target: '_blank', rel: 'noopener', className: 'btn btn-primary', text: 'Register →' })
+              : tel;
           let videoBlock = null;
           if (ev.video) {
             videoBlock = h('video', { className: 'ev-video', controls: true, autoplay: true, muted: true, loop: true, preload: 'auto', playsinline: true, poster: ev.videoPoster },
@@ -982,181 +986,45 @@ function parseEventDate(str) {
   }
 
   // --- Blog posts (blog.html) ---
-  // Cards are rendered from /data/blog.json (edited in the admin dashboard).
-  // Each card opens a full-post reader overlay showing the cover image, body
-  // paragraphs and links. All content is written via textContent,
-  // and link URLs must pass isSafeHttpsUrl before they are used.
+  // Cards are rendered from /data/blog.json (edited in the admin dashboard). Posts written
+  // on the site link to their own page, /blog/<id> (see api/post.js); Substack-only posts
+  // link straight to Substack. Text goes in through textContent and links must be https.
   const blogPosts = document.getElementById('blogPosts');
-  const postReader = document.getElementById('postReader');
-  const postReaderContent = document.getElementById('postReaderContent');
-
-  function hasReadablePost(p) {
-    return Boolean(p && p.title) && (
-      (typeof p.url === 'string' && p.url.trim()) ||
-      (Array.isArray(p.body) && p.body.some(b => typeof b === 'string' && b.trim()))
-    );
-  }
-
-  // Each post can be linked to directly: /blog#<post id> opens it, and opening a
-  // post puts its id in the address bar so the link can be copied and shared.
-  // Only plain ids (letters, digits, - and _) are used, so nothing needs decoding.
-  const POST_ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
-
-  // Scorelines such as "6–5" should never break across two lines. Text still goes
-  // in through text nodes only; matches are wrapped in a no-wrap span.
-  const SCORE_SPLIT_RE = /(\d{1,3}[ \u00a0]?[\u2013\u2014-][ \u00a0]?\d{1,3})/;
-  function appendKeepingScores(el, text) {
-    text.split(SCORE_SPLIT_RE).forEach((part, i) => {
-      if (!part) return;
-      if (i % 2) {
-        const span = document.createElement('span');
-        span.className = 'nowrap';
-        span.textContent = part;
-        el.appendChild(span);
-      } else {
-        el.appendChild(document.createTextNode(part));
-      }
-    });
-  }
-
-  function closePostReader() {
-    if (!postReader) return;
-    postReader.hidden = true;
-    document.body.style.overflow = '';
-    if (location.hash) {
-      try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
-    }
-  }
-
-  function openPostReader(p) {
-    if (!postReader || !postReaderContent) return;
-    postReaderContent.replaceChildren();
-
-    if (p.image && typeof p.image === 'string' && p.image.trim()) {
-      const hero = document.createElement('img');
-      hero.className = 'post-reader-hero';
-      hero.src = p.image;
-      hero.alt = p.title || 'Off Pitch Africa';
-      postReaderContent.appendChild(hero);
-    }
-
-    const meta = document.createElement('div');
-    meta.className = 'post-reader-meta';
-    const eyebrow = document.createElement('span');
-    eyebrow.className = 'eyebrow';
-    eyebrow.textContent = 'OFFPITCH AFRICA PLAYBOOK';
-    meta.appendChild(eyebrow);
-    if (p.date && String(p.date).trim()) {
-      const date = document.createElement('span');
-      date.className = 'post-reader-date';
-      date.textContent = p.date;
-      meta.appendChild(date);
-    }
-    postReaderContent.appendChild(meta);
-
-    const title = document.createElement('h2');
-    title.className = 'post-reader-title';
-    title.textContent = p.title;
-    postReaderContent.appendChild(title);
-
-    const paragraphs = (Array.isArray(p.body) ? p.body : []).filter(b => typeof b === 'string' && b.trim());
-    if (paragraphs.length) {
-      const body = document.createElement('div');
-      body.className = 'post-reader-body';
-      paragraphs.forEach(text => {
-        const el = document.createElement('p');
-        appendKeepingScores(el, text);
-        body.appendChild(el);
-      });
-      postReaderContent.appendChild(body);
-    }
-
-    const links = [];
-    if (typeof p.url === 'string' && p.url.trim()) {
-      links.push({ label: 'Read the full post on Substack', url: p.url });
-    }
-    if (Array.isArray(p.links)) {
-      p.links.forEach(l => {
-        if (l && l.label && l.url && String(l.label).trim() && String(l.url).trim()) {
-          links.push({ label: l.label, url: l.url });
-        }
-      });
-    }
-    const safeLinks = links.filter(l => isSafeHttpsUrl(l.url));
-    if (safeLinks.length) {
-      const linksWrap = document.createElement('div');
-      linksWrap.className = 'post-reader-links';
-      safeLinks.forEach(l => {
-        const a = document.createElement('a');
-        a.href = l.url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.className = 'btn btn-ghost';
-        a.textContent = l.label + ' →';
-        linksWrap.appendChild(a);
-      });
-      postReaderContent.appendChild(linksWrap);
-    }
-
-    postReader.hidden = false;
-    document.body.style.overflow = 'hidden';
-    const scroll = postReader.querySelector('.post-reader-scroll');
-    if (scroll) scroll.scrollTop = 0;
-    if (typeof p.id === 'string' && POST_ID_RE.test(p.id)) {
-      try { history.replaceState(null, '', '#' + p.id); } catch { /* ignore */ }
-    }
-  }
-
-  if (postReader) {
-    const closeBtn = postReader.querySelector('.post-reader-close');
-    const backdrop = postReader.querySelector('.post-reader-backdrop');
-    if (closeBtn) closeBtn.addEventListener('click', closePostReader);
-    if (backdrop) backdrop.addEventListener('click', closePostReader);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !postReader.hidden) closePostReader();
-    });
-  }
-
-  // Posts currently shown, so a link to /blog#<post id> can open the right one.
-  let shownPosts = [];
-  function openPostFromHash() {
-    const wanted = location.hash.slice(1);
-    const linked = POST_ID_RE.test(wanted) ? shownPosts.find(p => p.id === wanted) : null;
-    if (linked) openPostReader(linked);
+  function postHref(p) {
+    if (!p || !p.title) return null;
+    const onSite = Array.isArray(p.body) && p.body.some(b => typeof b === 'string' && b.trim());
+    if (onSite && /^[A-Za-z0-9_-]{1,100}$/.test(p.id)) return '/blog/' + p.id;
+    return isSafeHttpsUrl(p.url) ? p.url : null;
   }
 
   if (blogPosts) {
-    // A link to another post on this same page changes only the hash (no reload).
-    window.addEventListener('hashchange', openPostFromHash);
     fetch('/data/blog.json')
       .then(res => res.ok ? res.json() : Promise.reject())
       .then(data => {
-        const posts = Array.isArray(data) ? data.filter(hasReadablePost) : [];
+        const posts = Array.isArray(data) ? data.filter(postHref) : [];
+        // Links shared before 23 Dec 2026 look like /blog#<post id>: send them to the post.
+        const shared = location.hash.length > 1 && posts.find(p => p.id === location.hash.slice(1));
+        if (shared) { location.replace(postHref(shared)); return; }
         if (posts.length === 0) return; // no posts yet — Substack card below covers it
         blogPosts.replaceChildren();
         blogPosts.style.display = '';
         posts.forEach(p => {
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'article-card';
-          const tagText = p.date && String(p.date).trim() ? p.date : 'Blog';
-          card.append(
-            h('div', { className: 'article-img' },
-              h('img', { src: p.image || 'assets/img/logo.webp', alt: p.title, loading: 'lazy' }),
-              h('span', { className: 'article-tag', text: tagText })
-            ),
-            h('div', { className: 'article-body' },
-              h('h3', { text: p.title }),
-              p.excerpt ? h('p', { text: p.excerpt }) : null,
-              h('span', { className: 'article-link', text: 'READ POST →' })
+          const href = postHref(p);
+          const external = !href.startsWith('/');
+          blogPosts.appendChild(
+            h('a', { className: 'article-card', href, target: external && '_blank', rel: external && 'noopener' },
+              h('div', { className: 'article-img' },
+                h('img', { src: p.image || 'assets/img/logo.webp', alt: '', loading: 'lazy' }),
+                h('span', { className: 'article-tag', text: p.date && String(p.date).trim() ? p.date : 'Blog' })
+              ),
+              h('div', { className: 'article-body' },
+                h('h3', { text: p.title }),
+                p.excerpt ? h('p', { text: p.excerpt }) : null,
+                h('span', { className: 'article-link', text: external ? 'READ ON SUBSTACK →' : 'READ POST →' })
+              )
             )
           );
-          card.addEventListener('click', () => openPostReader(p));
-          blogPosts.appendChild(card);
         });
-        // Arrived from a shared link (offpitchafrica.com/blog#<post id>)? Open that post.
-        shownPosts = posts;
-        openPostFromHash();
       })
       .catch(() => { /* keep Substack card as the only content */ });
   }

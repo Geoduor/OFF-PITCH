@@ -77,7 +77,7 @@ temporarily "to see how it looks."
 ├── admin.html             Password-protected content dashboard (see §9a)
 ├── privacy.html           Privacy Policy (real data-flow disclosures)
 ├── 404.html               Branded error page (Vercel auto-serves this)
-├── sitemap.xml            All 7 main pages, for search engines
+├── (sitemap.xml)          Built by api/sitemap.js: 7 main pages + every on-site post
 ├── robots.txt             Allows crawling, points to sitemap.xml —
 │                           blocks admin.html and /api/ from indexing
 ├── package.json           Minimal — no dependencies at all
@@ -276,8 +276,9 @@ dependencies, so there's nothing to `npm install`.
 `ALLOWED_ORIGINS` in both `api/chat.js` and `api/social-feed.js` is
 hardcoded to `https://offpitchafrica.com` — **update this if the
 client ever adds a custom domain**, or the API endpoints will reject
-requests from the new domain. `sitemap.xml` and `robots.txt` also hardcode
-this domain and would need the same update.
+requests from the new domain. `SITE` in `api/_posts.js` (blog pages and
+sitemap) and `robots.txt` also hardcode this domain and would need the same
+update.
 
 **Environment files**: `.env.example` (committed) documents every env var;
 a local `.env` (gitignored — `.gitignore` covers `.env` and every `.env.*`
@@ -584,7 +585,7 @@ posts directly on the site** — not just links out to Substack. Each post in
 `data/blog.json` has:
 
 - `title` (required)
-- `date` (optional, free-text publish date shown on the card and reader)
+- `date` (optional, free-text publish date such as "22 Dec 2026", shown on the card and page)
 - `image` (optional cover image — same dashboard upload pipeline as Gallery,
   auto-compressed, committed to `assets/img/uploads/`)
 - `excerpt` (optional short teaser shown on the card; the "✨ Suggest"
@@ -596,21 +597,26 @@ posts directly on the site** — not just links out to Substack. Each post in
   "Read the full post on Substack" button when present)
 
 Validation (in `api/admin.js`) requires at least one of `body` / `url` so a
-post is always readable somewhere. The Blog page (`blog.html`) renders one
-card per post and opens a **post reader overlay** (`.post-reader` in
-`blog.html`, styles in `style.css`, logic in `main.js`) showing the cover
-image, title, date, body paragraphs, and links. Cards are `<button>`
-elements (not links) now — they open the reader instead of navigating
-away. All post text is rendered via `textContent`/`escapeHtml`, and every
-link URL must pass `isSafeHttpsUrl` before it's used — same defense-in-depth
-pattern as the social feed.
+post is always readable somewhere. The Blog page (`blog.html`, cards built in
+`main.js`) links each card to where the post lives:
 
-Every post has a share link: `offpitchafrica.com/blog#<post id>` opens it
-directly (ids are letters, digits, `-` and `_`; anything else in the hash is
-ignored). Opening a post writes its id into the address bar with
-`history.replaceState`, and closing removes it, so the client can copy the
-link from the browser. Scorelines such as "6–5" are wrapped in a no-wrap
-span in the reader so they never split across lines (still text nodes only).
+- **Posts with a `body`** have their own page at `/blog/<post id>`, rendered by
+  `api/post.js` (rewrite in `vercel.json`) with the full text in the HTML, so
+  Google and AI crawlers can read it. The page takes its head, header and
+  footer from `blog.html`, inlines `assets/css/post.css`, and adds its own
+  title, description, share image, `BlogPosting` data and, when an event in
+  `data/events.json` has this post as its `registerLink`, `SportsEvent` data.
+- **Posts with only a `url`** link straight to Substack.
+
+Body text is one paragraph per line; a line starting with `## ` is a heading,
+`- ` a list item, and `**words**` are bold. Everything is escaped first and
+links must be https. For the share image, put a `.jpg` with the same name next
+to a `.webp` cover (some apps can't preview WebP).
+
+This replaced the overlay reader and its `/blog#<post id>` links on 23 Dec 2026:
+Google generally ignores everything after `#`, so posts couldn't be found by
+themselves. `main.js` still forwards old `#` links to the right page. Don't go
+back to `#` addresses for content that should be found in search.
 
 First on-site post (22 Dec 2026): `hockey5s-world-cup-2026`, Kenya's results
 at the FIH Youth Hockey5s World Cup, Cairo, 9–12 Dec 2026. Sources: FIH match
@@ -619,9 +625,14 @@ Federation's daily reports, and Mozzart Sport for the girls' scorers. The
 cover (`assets/img/blog/hockey5s-world-cup-2026.webp`) is a typographic
 graphic, not a photo.
 
+Second on-site post (23 Dec 2026): `junior-africa-cup-2027-nairobi`, a guide to
+the U21 Junior Africa Cup (Nairobi, 22–30 Jan 2027), also listed under "What's
+Next" via `data/events.json`. It says fixtures, squads and results will be
+added: update the post as they are published. Sources are listed on the page.
+
 The two pre-existing Substack cross-posts in `data/blog.json` remain valid
-under the new shape (`url`-only posts) and now open in the reader with a
-Substack button — nothing was invented for them. The no-fabrication rule
+under the new shape (`url`-only posts) and link straight to Substack —
+nothing was invented for them. The no-fabrication rule
 applies to dashboard-published posts exactly as it does everywhere else.
 
 ---

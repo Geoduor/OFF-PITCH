@@ -1,9 +1,27 @@
 {
   "cleanUrls": true,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "off-pitch-nine\\.vercel\\.app" }],
+      "destination": "https://offpitchafrica.com/:path*",
+      "permanent": true
+    },
     { "source": "/services.html", "destination": "/about.html", "permanent": true },
     { "source": "/videos.html", "destination": "/gallery.html", "permanent": true }
   ],
+  "rewrites": [
+    { "source": "/blog/:slug", "destination": "/api/post?slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+  ],
+  "functions": {
+    "api/post.js": {
+      "includeFiles": "{blog.html,404.html,data/blog.json,data/events.json,assets/css/post.css,assets/img/blog/*.jpg}"
+    },
+    "api/sitemap.js": {
+      "includeFiles": "data/blog.json"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
