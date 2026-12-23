@@ -15,6 +15,8 @@
 .post-body ul{list-style:none;margin-top:14px;border-top:1px solid rgba(11,11,13,.14)}
 .post-body li{padding:11px 0;border-bottom:1px solid rgba(11,11,13,.14);line-height:1.5}
 .nowrap{white-space:nowrap}
+/* The closed phone menu waits just off the right edge; its shadow must not grey the page. */
+.navlinks:not(.open){box-shadow:none}
 .post-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:42px}
 .post-sources{margin-top:44px;font-size:.94rem;line-height:1.6;color:#54565f}
 .post-sources h2{font-family:'Inter',sans-serif;font-size:.94rem;font-weight:800;text-transform:none;letter-spacing:0;color:var(--ink)}
