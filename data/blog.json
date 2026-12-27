@@ -1,5 +1,61 @@
 [
   {
+    "id": "junior-africa-cup-2027-nairobi",
+    "title": "Junior Africa Cup 2027 in Nairobi: dates, venue and what's at stake",
+    "date": "23 Dec 2026",
+    "excerpt": "Nairobi hosts the men's and women's Junior Africa Cup from 22 to 30 January 2027, with places at the FIH Hockey Junior World Cup to play for. Here is what is confirmed so far.",
+    "image": "assets/img/blog/junior-africa-cup-2027.webp",
+    "body": [
+      "The Junior Africa Cup is Africa's championship for under-21 national field hockey teams. In January 2027 the men's and women's tournaments both come to Nairobi.",
+      "## At a glance",
+      "- **Dates:** 22 to 30 January 2027",
+      "- **Venue:** Dashmesh Hockey Stadium, Sikh Union Club, Nairobi",
+      "- **Teams:** under-21 men and women. The full list of countries is not confirmed yet",
+      "- **At stake:** the African titles and places at the 2027 FIH Hockey Junior World Cups",
+      "- **Fixtures:** not published yet (checked 23 December 2026)",
+      "## Kenya",
+      "Kenya's under-21 teams were already back in training in early December, while the under-18s were in Cairo for the Youth Hockey5s World Cup.",
+      "At the last Junior Africa Cup, in Windhoek, Namibia, in April 2025, Kenya's men finished fourth of six. They drew 2\u20132 with Egypt in the bronze-medal match and lost the shoot-out 4\u20132. Kenya's women finished fifth of six.",
+      "## The team to beat",
+      "South Africa won both titles in Windhoek. They named their squads for Nairobi on 18 December 2026, with 18 players each for the men and the women.",
+      "## How the 2025 edition finished",
+      "- **Men:** 1 South Africa, 2 Namibia, 3 Egypt, 4 Kenya, 5 Zimbabwe, 6 Zambia",
+      "- **Women:** 1 South Africa, 2 Namibia, 3 Zimbabwe, 4 Uganda, 5 Kenya, 6 Zambia",
+      "The top three in each tournament qualified for the 2025 Junior World Cups.",
+      "We will add fixtures, squads and results to this page as they are published."
+    ],
+    "links": [
+      {
+        "label": "FIH 2027 calendar (PDF)",
+        "url": "https://www.fih.hockey/static-assets/pdf/261125-calendar-2027.pdf"
+      },
+      {
+        "label": "African Hockey Federation events calendar",
+        "url": "https://www.africahockey.org/calendar/"
+      },
+      {
+        "label": "South Africa under-21 men's squad",
+        "url": "https://sahockey.co.za/2026/12/18/sa-u21-men-named-for-junior-africa-cup-challenge/"
+      },
+      {
+        "label": "South Africa under-21 women's squad",
+        "url": "https://sahockey.co.za/2026/12/18/sa-u21-women-named-for-junior-africa-cup-title-defence/"
+      },
+      {
+        "label": "Kenya under-21 training (Mozzart Sport)",
+        "url": "https://www.mozzartsport.co.ke/other-sports/news/kenya-appeals-for-support-ahead-of-historic-youth-hockey5s-world-cup/71228"
+      },
+      {
+        "label": "2025 men's results (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2024_Men%27s_Hockey_Junior_Africa_Cup"
+      },
+      {
+        "label": "2025 women's results (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2024_Women%27s_Hockey_Junior_Africa_Cup"
+      }
+    ]
+  },
+  {
     "id": "hockey5s-world-cup-2026",
     "title": "Kenya at the first FIH Youth Hockey5s World Cup",
     "date": "22 Dec 2026",
@@ -7,12 +63,23 @@
     "image": "assets/img/blog/hockey5s-world-cup-2026.webp",
     "body": [
       "The first FIH Youth Hockey5s World Cup was played at Zamalek Sporting Club in Cairo, Egypt, from 9 to 12 December 2026, with 12 men's and 12 women's under-18 teams. Kenya had a side in both events after August's Hockey5s Youth Africa Cup in Nairobi, where the boys won the title by beating South Africa 6\u20135 in the final and the girls finished runners-up. Kevin Lugalia coached the boys and Barbara Simiyu the girls.",
-      "BOYS \u00b7 8th of 12\n9 Dec, Pool C: Kenya 3\u20134 Austria\n10 Dec, Pool C: Kenya 7\u20135 Egypt\n10 Dec, Pool C: Iran 2\u20136 Kenya\n11 Dec, 5th\u20138th play-off: Kenya 4\u20137 Egypt\n12 Dec, 7th-place match: Kenya 3\u20134 Nigeria",
+      "## Boys: 8th of 12",
+      "- 9 Dec, Pool C: **Kenya 3\u20134 Austria**",
+      "- 10 Dec, Pool C: **Kenya 7\u20135 Egypt**",
+      "- 10 Dec, Pool C: **Iran 2\u20136 Kenya**",
+      "- 11 Dec, 5th\u20138th play-off: **Kenya 4\u20137 Egypt**",
+      "- 12 Dec, 7th-place match: **Kenya 3\u20134 Nigeria**",
       "After the 4\u20133 opening defeat to Austria, the boys beat the hosts Egypt 7\u20135 and Iran 6\u20132 on the same day to finish second in Pool C on six points, one behind Austria. Captain Kelvine Onyango scored a hat-trick against Egypt, and Godfrey Fedha struck twice inside the first five minutes against Iran.",
       "Egypt turned the tables in the 5th\u20138th play-off, winning 7\u20134 despite another Onyango hat-trick. In the 7th-place match against Nigeria, Kenya came back from 3\u20131 down to 3\u20133 through Reagan Meshach and Peter Wachira, but Stephen Ali scored Nigeria's winner in the 24th minute.",
       "The boys scored 23 goals in their five games: Onyango 8, Meshach 4, Fedha 3, Daniel Omondi 3, Caleb Korir 2, Wachira 2 and Peter Awot 1.",
-      "GIRLS \u00b7 8th of 12\n9 Dec, Pool B: Poland 4\u20134 Kenya\n9 Dec, Pool B: Kenya 8\u20131 Iran\n10 Dec, Pool B: Kenya 2\u20135 Ukraine\n11 Dec, 5th\u20138th play-off: Poland 5\u20132 Kenya\n12 Dec, 7th-place match: Kenya 3\u20136 Nigeria",
+      "## Girls: 8th of 12",
+      "- 9 Dec, Pool B: **Poland 4\u20134 Kenya**",
+      "- 9 Dec, Pool B: **Kenya 8\u20131 Iran**",
+      "- 10 Dec, Pool B: **Kenya 2\u20135 Ukraine**",
+      "- 11 Dec, 5th\u20138th play-off: **Poland 5\u20132 Kenya**",
+      "- 12 Dec, 7th-place match: **Kenya 3\u20136 Nigeria**",
       "Laura Kadogo scored all four goals in the opening draw with Poland and two more in the 8\u20131 win over Iran. She scored again against Ukraine, who went on to win silver, and Mitchell Khatikoli added Kenya's second goal in that game.",
+      "## Medals and awards",
       "India won both titles: the men beat South Africa 8\u20135 in the final and the women beat Ukraine 3\u20132. Austria (men) and China (women) won bronze. South Africa's Caleb Cilliers was named the men's best player, and Ukraine's Sofiia Basanets was the women's top scorer and best player.",
       "Two Kenyan umpires, Austin Mutua and Jan Jelimo, were also among the match officials in Cairo.",
       "Results and the boys' scorers are from FIH's official match records and reports, together with the African Hockey Federation's daily reports. The girls' scorers are as reported by Mozzart Sport."

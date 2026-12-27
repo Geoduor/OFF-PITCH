@@ -1,5 +1,19 @@
 [
   {
+    "id": "junior-africa-cup-2027",
+    "title": "Junior Africa Cup 2027",
+    "theme": "African Hockey Federation · Under-21 men and women · Junior World Cup places at stake",
+    "date": "Friday 22 – Saturday 30 January 2027",
+    "time": "",
+    "venue": "Dashmesh Hockey Stadium, Sikh Union Club, Nairobi",
+    "image": "assets/img/blog/junior-africa-cup-2027.webp",
+    "registerLink": "https://offpitchafrica.com/blog/junior-africa-cup-2027-nairobi",
+    "phone": "",
+    "email": "",
+    "active": true,
+    "spotlight": true
+  },
+  {
     "id": "off-the-pitch-on-the-record-2026",
     "title": "Off The Pitch, On The Record",
     "theme": "Mapping Kenya Hockey's Future From the Ground Up",

@@ -26,7 +26,7 @@ real vs. what you can still add.
 ├── admin.html             Password-protected content dashboard (see section 7)
 ├── privacy.html           Privacy Policy (what data is collected and how)
 ├── 404.html               Branded "page not found" error page
-├── sitemap.xml            Lists all 7 real pages for search engines
+├── (sitemap.xml)          Built automatically by api/sitemap.js (pages + blog posts)
 ├── robots.txt             Allows crawling, points to sitemap.xml — blocks admin.html/api/
 ├── package.json           minimal project file (for deployment)
 ├── vercel.json            global security headers (CSP, HSTS, etc. — see SECURITY.md)
@@ -307,10 +307,10 @@ production.
    per line), optionally add a cover image, a publish date, an excerpt, and
    any links (sources, videos, related reading). Leave the Substack URL
    blank for on-site posts, or fill it in for posts that live on Substack.
-   Clicking a card on the Blog page opens the full post right there.
-   Every post also has its own share link: open the post and copy the
-   address bar (it ends in `#` and the post's id), for example
-   `offpitchafrica.com/blog#hockey5s-world-cup-2026`.
+   Start a line with `## ` for a heading or `- ` for a list item, and put
+   `**stars**` around words to make them bold. Every post written here gets
+   its own page and share link, for example
+   `offpitchafrica.com/blog/hockey5s-world-cup-2026`.
 5. Click **Save Changes** — you'll see a confirmation once the commit goes
    through, and the live site updates automatically within moments
 
@@ -347,9 +347,11 @@ A few standard-but-easy-to-miss items were added:
   title, description, and preview image instead of a bare link. Each page
   uses a real photo already on that page as its preview image.
 - **`sitemap.xml`** and **`robots.txt`** — helps Google (and other search
-  engines) discover and index all 7 pages properly. If you ever add a
-  custom domain, update the URLs inside `sitemap.xml` and `robots.txt` to
-  match (they currently point to `off-pitch-nine.vercel.app`).
+  engines) discover every page. The sitemap is built by `api/sitemap.js`
+  and includes each blog post written on the site. If the domain ever
+  changes, update `SITE` in `api/_posts.js` and the URL in `robots.txt`.
+  The old address, `off-pitch-nine.vercel.app`, redirects to
+  offpitchafrica.com (`vercel.json`) so Google sees one copy of the site.
 - **`privacy.html`** — a real, accurate privacy policy describing exactly
   what this site collects (contact form + chat messages, nothing else — no
   cookies, no analytics) and where that data goes (Formspree for the
